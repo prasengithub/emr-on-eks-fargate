@@ -1,0 +1,44 @@
+# Driver template
+apiVersion: v1
+kind: Pod
+metadata:
+  name: spark-driver-template
+spec:
+  containers:
+  - name: spark-kubernetes-driver
+    resources:
+      requests:
+        memory: "2Gi"
+        cpu: "1"
+        ephemeral-storage: "10Gi"
+      limits:
+        memory: "2Gi"
+        cpu: "1"
+        ephemeral-storage: "10Gi"
+  tolerations:
+  - key: "fargate"
+    operator: "Exists"
+    effect: "NoSchedule"
+
+---
+# Executor template
+apiVersion: v1
+kind: Pod
+metadata:
+  name: spark-executor-template
+spec:
+  containers:
+  - name: spark-kubernetes-executor
+    resources:
+      requests:
+        memory: "4Gi"
+        cpu: "2"
+        ephemeral-storage: "10Gi"
+      limits:
+        memory: "4Gi"
+        cpu: "2"
+        ephemeral-storage: "10Gi"
+  tolerations:
+  - key: "fargate"
+    operator: "Exists"
+    effect: "NoSchedule"

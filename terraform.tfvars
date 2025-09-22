@@ -1,0 +1,14 @@
+region            = "us-east-2"
+environment       = "dev"
+cluster_name      = "emr-on-eks-cluster"
+emr_virtual_cluster_name = "emr-virtual-cluster-fargate"
+vpc_id            = "vpc-00d2ce9c9eb4abe53"
+eks_private_subnet_ids = ["subnet-07b47dc38d5f1b5dd", "subnet-0ae72e83a7a36463e"]
+private_subnet_ids = ["subnet-0b958ffc2b003feca","subnet-04256a0c421f61e1e"]
+cluster_security_group_id = "sg-0239e4e92b05f7b92"
+node_security_group_id = "sg-09c45a7b28c9c8364"
+eks_version = "1.33"
+#enable_private_access = true
+#enable_public_access = false
+endpoint_private_access = true
+endpoint_public_access = false
